@@ -37,8 +37,8 @@ type PriorityClassV1MetadataOutputReference interface {
 	SetGenerateName(val *string)
 	GenerateNameInput() *string
 	Generation() *float64
-	InternalValue() *PriorityClassV1Metadata
-	SetInternalValue(val *PriorityClassV1Metadata)
+	InternalValue() interface{}
+	SetInternalValue(val interface{})
 	Labels() *map[string]*string
 	SetLabels(val *map[string]*string)
 	LabelsInput() *map[string]*string
@@ -188,8 +188,8 @@ func (j *jsiiProxy_PriorityClassV1MetadataOutputReference) Generation() *float64
 	return returns
 }
 
-func (j *jsiiProxy_PriorityClassV1MetadataOutputReference) InternalValue() *PriorityClassV1Metadata {
-	var returns *PriorityClassV1Metadata
+func (j *jsiiProxy_PriorityClassV1MetadataOutputReference) InternalValue() interface{} {
+	var returns interface{}
 	_jsii_.Get(
 		j,
 		"internalValue",
@@ -279,29 +279,29 @@ func (j *jsiiProxy_PriorityClassV1MetadataOutputReference) Uid() *string {
 }
 
 
-func NewPriorityClassV1MetadataOutputReference(terraformResource cdktn.IInterpolatingParent, terraformAttribute *string) PriorityClassV1MetadataOutputReference {
+func NewPriorityClassV1MetadataOutputReference(terraformResource cdktn.IInterpolatingParent, terraformAttribute *string, complexObjectIndex *float64, complexObjectIsFromSet *bool) PriorityClassV1MetadataOutputReference {
 	_init_.Initialize()
 
-	if err := validateNewPriorityClassV1MetadataOutputReferenceParameters(terraformResource, terraformAttribute); err != nil {
+	if err := validateNewPriorityClassV1MetadataOutputReferenceParameters(terraformResource, terraformAttribute, complexObjectIndex, complexObjectIsFromSet); err != nil {
 		panic(err)
 	}
 	j := jsiiProxy_PriorityClassV1MetadataOutputReference{}
 
 	_jsii_.Create(
 		"@cdktn/provider-kubernetes.priorityClassV1.PriorityClassV1MetadataOutputReference",
-		[]interface{}{terraformResource, terraformAttribute},
+		[]interface{}{terraformResource, terraformAttribute, complexObjectIndex, complexObjectIsFromSet},
 		&j,
 	)
 
 	return &j
 }
 
-func NewPriorityClassV1MetadataOutputReference_Override(p PriorityClassV1MetadataOutputReference, terraformResource cdktn.IInterpolatingParent, terraformAttribute *string) {
+func NewPriorityClassV1MetadataOutputReference_Override(p PriorityClassV1MetadataOutputReference, terraformResource cdktn.IInterpolatingParent, terraformAttribute *string, complexObjectIndex *float64, complexObjectIsFromSet *bool) {
 	_init_.Initialize()
 
 	_jsii_.Create(
 		"@cdktn/provider-kubernetes.priorityClassV1.PriorityClassV1MetadataOutputReference",
-		[]interface{}{terraformResource, terraformAttribute},
+		[]interface{}{terraformResource, terraformAttribute, complexObjectIndex, complexObjectIsFromSet},
 		p,
 	)
 }
@@ -350,7 +350,7 @@ func (j *jsiiProxy_PriorityClassV1MetadataOutputReference)SetGenerateName(val *s
 	)
 }
 
-func (j *jsiiProxy_PriorityClassV1MetadataOutputReference)SetInternalValue(val *PriorityClassV1Metadata) {
+func (j *jsiiProxy_PriorityClassV1MetadataOutputReference)SetInternalValue(val interface{}) {
 	if err := j.validateSetInternalValueParameters(val); err != nil {
 		panic(err)
 	}

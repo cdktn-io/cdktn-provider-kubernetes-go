@@ -12,7 +12,7 @@ import (
 	"github.com/open-constructs/cdk-terrain-go/cdktn"
 )
 
-// Represents a {@link https://registry.terraform.io/providers/hashicorp/kubernetes/3.5.0/docs/resources/priority_class_v1 kubernetes_priority_class_v1}.
+// Represents a {@link https://registry.terraform.io/providers/hashicorp/kubernetes/3.6.0/docs/resources/priority_class_v1 kubernetes_priority_class_v1}.
 type PriorityClassV1 interface {
 	cdktn.TerraformResource
 	// Experimental.
@@ -46,14 +46,12 @@ type PriorityClassV1 interface {
 	SetGlobalDefault(val interface{})
 	GlobalDefaultInput() interface{}
 	Id() *string
-	SetId(val *string)
-	IdInput() *string
 	// Experimental.
 	Lifecycle() *cdktn.TerraformResourceLifecycle
 	// Experimental.
 	SetLifecycle(val *cdktn.TerraformResourceLifecycle)
-	Metadata() PriorityClassV1MetadataOutputReference
-	MetadataInput() *PriorityClassV1Metadata
+	Metadata() PriorityClassV1MetadataList
+	MetadataInput() interface{}
 	// The tree node.
 	Node() constructs.Node
 	PreemptionPolicy() *string
@@ -157,7 +155,7 @@ type PriorityClassV1 interface {
 	// Overrides the auto-generated logical ID with a specific ID.
 	// Experimental.
 	OverrideLogicalId(newLogicalId *string)
-	PutMetadata(value *PriorityClassV1Metadata)
+	PutMetadata(value interface{})
 	// Registers a synth-time validation that the project's declared targetVersions admit the given provider-protocol feature family.
 	//
 	// Called by generated provider bindings when a versioned feature is
@@ -173,7 +171,7 @@ type PriorityClassV1 interface {
 	RegisterProviderFeatureUsage(feature cdktn.ProviderFeature)
 	ResetDescription()
 	ResetGlobalDefault()
-	ResetId()
+	ResetMetadata()
 	// Resets a previously passed logical Id to use the auto-generated logical id again.
 	// Experimental.
 	ResetOverrideLogicalId()
@@ -335,16 +333,6 @@ func (j *jsiiProxy_PriorityClassV1) Id() *string {
 	return returns
 }
 
-func (j *jsiiProxy_PriorityClassV1) IdInput() *string {
-	var returns *string
-	_jsii_.Get(
-		j,
-		"idInput",
-		&returns,
-	)
-	return returns
-}
-
 func (j *jsiiProxy_PriorityClassV1) Lifecycle() *cdktn.TerraformResourceLifecycle {
 	var returns *cdktn.TerraformResourceLifecycle
 	_jsii_.Get(
@@ -355,8 +343,8 @@ func (j *jsiiProxy_PriorityClassV1) Lifecycle() *cdktn.TerraformResourceLifecycl
 	return returns
 }
 
-func (j *jsiiProxy_PriorityClassV1) Metadata() PriorityClassV1MetadataOutputReference {
-	var returns PriorityClassV1MetadataOutputReference
+func (j *jsiiProxy_PriorityClassV1) Metadata() PriorityClassV1MetadataList {
+	var returns PriorityClassV1MetadataList
 	_jsii_.Get(
 		j,
 		"metadata",
@@ -365,8 +353,8 @@ func (j *jsiiProxy_PriorityClassV1) Metadata() PriorityClassV1MetadataOutputRefe
 	return returns
 }
 
-func (j *jsiiProxy_PriorityClassV1) MetadataInput() *PriorityClassV1Metadata {
-	var returns *PriorityClassV1Metadata
+func (j *jsiiProxy_PriorityClassV1) MetadataInput() interface{} {
+	var returns interface{}
 	_jsii_.Get(
 		j,
 		"metadataInput",
@@ -486,7 +474,7 @@ func (j *jsiiProxy_PriorityClassV1) ValueInput() *float64 {
 }
 
 
-// Create a new {@link https://registry.terraform.io/providers/hashicorp/kubernetes/3.5.0/docs/resources/priority_class_v1 kubernetes_priority_class_v1} Resource.
+// Create a new {@link https://registry.terraform.io/providers/hashicorp/kubernetes/3.6.0/docs/resources/priority_class_v1 kubernetes_priority_class_v1} Resource.
 func NewPriorityClassV1(scope constructs.Construct, id *string, config *PriorityClassV1Config) PriorityClassV1 {
 	_init_.Initialize()
 
@@ -504,7 +492,7 @@ func NewPriorityClassV1(scope constructs.Construct, id *string, config *Priority
 	return &j
 }
 
-// Create a new {@link https://registry.terraform.io/providers/hashicorp/kubernetes/3.5.0/docs/resources/priority_class_v1 kubernetes_priority_class_v1} Resource.
+// Create a new {@link https://registry.terraform.io/providers/hashicorp/kubernetes/3.6.0/docs/resources/priority_class_v1 kubernetes_priority_class_v1} Resource.
 func NewPriorityClassV1_Override(p PriorityClassV1, scope constructs.Construct, id *string, config *PriorityClassV1Config) {
 	_init_.Initialize()
 
@@ -571,17 +559,6 @@ func (j *jsiiProxy_PriorityClassV1)SetGlobalDefault(val interface{}) {
 	_jsii_.Set(
 		j,
 		"globalDefault",
-		val,
-	)
-}
-
-func (j *jsiiProxy_PriorityClassV1)SetId(val *string) {
-	if err := j.validateSetIdParameters(val); err != nil {
-		panic(err)
-	}
-	_jsii_.Set(
-		j,
-		"id",
 		val,
 	)
 }
@@ -1007,7 +984,7 @@ func (p *jsiiProxy_PriorityClassV1) OverrideLogicalId(newLogicalId *string) {
 	)
 }
 
-func (p *jsiiProxy_PriorityClassV1) PutMetadata(value *PriorityClassV1Metadata) {
+func (p *jsiiProxy_PriorityClassV1) PutMetadata(value interface{}) {
 	if err := p.validatePutMetadataParameters(value); err != nil {
 		panic(err)
 	}
@@ -1045,10 +1022,10 @@ func (p *jsiiProxy_PriorityClassV1) ResetGlobalDefault() {
 	)
 }
 
-func (p *jsiiProxy_PriorityClassV1) ResetId() {
+func (p *jsiiProxy_PriorityClassV1) ResetMetadata() {
 	_jsii_.InvokeVoid(
 		p,
-		"resetId",
+		"resetMetadata",
 		nil, // no parameters
 	)
 }

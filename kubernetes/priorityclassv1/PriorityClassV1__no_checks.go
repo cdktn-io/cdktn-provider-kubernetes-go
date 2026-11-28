@@ -79,7 +79,7 @@ func (p *jsiiProxy_PriorityClassV1) validateOverrideLogicalIdParameters(newLogic
 	return nil
 }
 
-func (p *jsiiProxy_PriorityClassV1) validatePutMetadataParameters(value *PriorityClassV1Metadata) error {
+func (p *jsiiProxy_PriorityClassV1) validatePutMetadataParameters(value interface{}) error {
 	return nil
 }
 
@@ -116,10 +116,6 @@ func (j *jsiiProxy_PriorityClassV1) validateSetDescriptionParameters(val *string
 }
 
 func (j *jsiiProxy_PriorityClassV1) validateSetGlobalDefaultParameters(val interface{}) error {
-	return nil
-}
-
-func (j *jsiiProxy_PriorityClassV1) validateSetIdParameters(val *string) error {
 	return nil
 }
 

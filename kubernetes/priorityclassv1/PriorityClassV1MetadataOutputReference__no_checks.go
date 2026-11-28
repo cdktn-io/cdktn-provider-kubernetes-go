@@ -67,7 +67,7 @@ func (j *jsiiProxy_PriorityClassV1MetadataOutputReference) validateSetGenerateNa
 	return nil
 }
 
-func (j *jsiiProxy_PriorityClassV1MetadataOutputReference) validateSetInternalValueParameters(val *PriorityClassV1Metadata) error {
+func (j *jsiiProxy_PriorityClassV1MetadataOutputReference) validateSetInternalValueParameters(val interface{}) error {
 	return nil
 }
 
@@ -87,7 +87,7 @@ func (j *jsiiProxy_PriorityClassV1MetadataOutputReference) validateSetTerraformR
 	return nil
 }
 
-func validateNewPriorityClassV1MetadataOutputReferenceParameters(terraformResource cdktn.IInterpolatingParent, terraformAttribute *string) error {
+func validateNewPriorityClassV1MetadataOutputReferenceParameters(terraformResource cdktn.IInterpolatingParent, terraformAttribute *string, complexObjectIndex *float64, complexObjectIsFromSet *bool) error {
 	return nil
 }
 
